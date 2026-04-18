@@ -1,0 +1,14 @@
+# ── Stage 1: Audio Transcription ─────────────────────────────────────────────
+faster-whisper>=1.0.0       # CTranslate2-backed Whisper — ~4x faster than original
+av>=12.0.0                  # PyAV: FFmpeg bindings for audio decoding & resampling
+numpy>=1.24.0               # RMS normalization math
+
+# GPU acceleration (CUDA 12) — install separately if you have an NVIDIA GPU:
+#   pip install nvidia-cublas-cu12 nvidia-cuda-nvrtc-cu12
+# Without these the script auto-falls back to CPU (int8, slower but functional).
+
+# ── Stage 2: AI Note Generation ──────────────────────────────────────────────
+anthropic>=0.25.0           # Anthropic Python SDK (Claude API)
+notion-client>=2.2.0        # Official Notion API client
+pypdf>=4.0.0                # PDF text extraction for lecture slides
+python-dotenv>=1.0.0        # Load API keys from .env

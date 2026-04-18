@@ -1,0 +1,82 @@
+# Lecture 3 Transcript
+
+--- Part 1 ---
+
+[00:00]
+Welcome back. Today we continue with optimization for neural networks.
+Last week we derived the backpropagation equations — today we apply them to real training dynamics.
+
+[02:00]
+The fundamental challenge with vanilla gradient descent is that computing the exact gradient
+requires a full pass over the training set. For a dataset of a million examples, that is expensive.
+Stochastic gradient descent approximates the gradient using a single randomly sampled example.
+
+[04:00]
+Mini-batch SGD is the practical middle ground: we sample a batch of 32 to 256 examples,
+estimate the gradient, and update the weights. The key insight is that this estimate has lower
+variance than a single sample but still allows many updates per epoch.
+
+[06:00]
+Now, why does batch size matter beyond compute efficiency? Larger batches produce sharper minima —
+empirically this correlates with worse generalization. The "flat minima" hypothesis suggests that
+solutions in wider regions of the loss landscape transfer better to new data.
+
+[08:00]
+Let us move to learning rate schedules. A fixed learning rate is rarely optimal. Too high:
+the optimizer overshoots minima and diverges. Too low: training stalls. The warm-up strategy
+starts with a very small rate and linearly ramps it up for the first few thousand steps.
+
+[10:00]
+Cosine annealing then decays the rate following a half-cosine curve to near zero. The intuition:
+coarse exploration early in training, fine-grained convergence later.
+
+[12:00]
+Adam optimizer combines momentum (exponential moving average of gradients) with adaptive per-parameter
+learning rates (exponential moving average of squared gradients). The bias correction terms in Adam
+compensate for the zero-initialization of the moment estimates in early steps.
+
+[14:00]
+A common practical issue: Adam can fail to generalize as well as SGD with momentum on some tasks.
+The AdamW variant decouples weight decay from the gradient update, which was shown to improve
+regularization behavior significantly.
+
+--- Part 2 ---
+
+[58:00]
+For the second half of today's lecture, we shift to regularization strategies.
+Overfitting is the central challenge: a model that memorizes training data fails on unseen examples.
+
+[60:00]
+L2 regularization — also called weight decay — adds a penalty proportional to the squared magnitude
+of the weights to the loss function. This encourages the optimizer to keep weights small, reducing
+the effective capacity of the model.
+
+[62:00]
+L1 regularization uses the absolute value of weights instead. The key difference: L1 induces sparsity.
+Many weights converge to exactly zero, producing an implicit feature selection effect. This is
+particularly useful in high-dimensional settings where most features are irrelevant.
+
+[64:00]
+Dropout is a structural regularizer: during training, each neuron is randomly deactivated with
+probability p. At test time all neurons are active, but activations are scaled by (1-p).
+The interpretation is that dropout trains an ensemble of exponentially many subnetworks simultaneously.
+
+[66:00]
+Batch normalization normalizes activations within a mini-batch to zero mean and unit variance,
+then applies learned scale and shift parameters. Beyond reducing internal covariate shift,
+it acts as a mild regularizer and allows the use of higher learning rates.
+
+[68:00]
+Early stopping monitors validation loss during training and halts when it begins to increase.
+It is cheap to implement and has a regularization effect equivalent to L2 for some model families.
+The downside: it requires holding out a validation set, reducing the data available for training.
+
+[70:00]
+Data augmentation is often the single most impactful regularization technique in practice.
+For image data this means random crops, flips, and color jitter. For tabular data, mixup —
+interpolating between training pairs — has been shown to improve calibration.
+
+[72:00]
+To summarize: regularization operates on two levels. Explicit methods (L1, L2, dropout) penalize
+model complexity directly. Implicit methods (batch norm, data augmentation, early stopping) reduce
+overfitting through the training process itself. The best results typically combine both.

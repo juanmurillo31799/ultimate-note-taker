@@ -1,0 +1,53 @@
+# Exam Study Guide — Template
+# ============================================================
+# Replace this file with your own course's exam guide and save
+# it as inputs/study_guide/exam_guide.txt
+#
+# The generate_notes.py script sends this file to Claude along
+# with each lecture transcript and slide deck. It uses the topic
+# classifications below to flag which concepts are exam-relevant
+# and at what depth.
+# ============================================================
+
+## Course Overview
+[Brief description of the course — e.g., "Advanced Machine Learning for practitioners.
+Covers supervised learning, deep learning, and model evaluation over 8 lectures."]
+
+## Exam Format
+- Duration: [e.g., 3 hours, open book]
+- Question types: [e.g., multiple choice, short answer, case study]
+- Scope: [e.g., all lectures; lecture 1 weighted more heavily]
+
+## Topic Classification System
+Topics are tagged with one of three labels:
+
+  TK  (To Know)         — Recall-level. Be able to define or name this.
+  TU  (To Understand)   — Conceptual-level. Be able to explain how/why.
+  BI  (Background Info) — Context only. Will not be tested directly.
+
+## Lecture 1 — [Topic Name]
+TK  [Term or concept you must be able to define]
+TK  [Another term]
+TU  [Concept you must be able to explain]
+TU  [Another concept]
+BI  [Background context — not examinable]
+
+## Lecture 2 — [Topic Name]
+TK  [Term]
+TU  [Concept]
+BI  [Background]
+
+## Lecture 3 — [Topic Name]
+TK  [Term]
+TU  [Concept]
+
+## Lecture 4 — [Topic Name]
+TK  [Term]
+TU  [Concept]
+
+## Lecture 5 — [Topic Name]
+TK  [Term]
+TU  [Concept]
+
+## Notes
+[Any additional guidance from the instructor about exam focus or format.]
